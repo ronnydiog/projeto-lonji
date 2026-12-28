@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projeto Lonjí | Glossário em Libras do corpo humano</title>
+  <meta name="description" content="Glossário interativo em Libras sobre os sistemas do corpo humano.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="pular" id="pular">Pular para o conteúdo</button>
+  <header class="topo">
+    <a href="#/" class="marca"><img src="assets/marca/logo.png" alt="Projeto Lonjí, página inicial"></a>
+    <details id="menu"><summary>sistemas <span aria-hidden="true">▾</span></summary><nav id="menu-lista" aria-label="Sistemas"></nav></details>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="Institucional"><a href="#/quem-somos">Quem Somos</a> | <a href="#/projeto">O projeto</a> | <a href="#/contato">Contato</a></nav>
+    <div class="apoio">Apoio: <img src="assets/marca/apoio.png" alt="Instituto Federal de Pernambuco, Campus Pesqueira, e CNPq"></div>
+  </footer>
+  <noscript><p>Ative o JavaScript para usar o glossário.</p></noscript>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
