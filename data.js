@@ -22,7 +22,7 @@ function sistema(id, nome, icone, cor, intro, linhas) {
 }
 
 const SISTEMAS = [
-sistema("respiratorio", "Sistema Respiratório", "🫁", "#0b7285", ["zrQtkXaUkxM", "sCCI0-5eiuE", "cZFWQiR2jTE"], `
+sistema("respiratorio", "Sistema Respiratório", "🫁", "#0c7c86", ["zrQtkXaUkxM", "sCCI0-5eiuE", "cZFWQiR2jTE"], `
 Alvéolos|1WYPlKqiM_o|68,68
 Bronquíolos|aRtEncaRhDc|60,34
 Brônquios|fG_D4ehTYdI|48,45
@@ -32,7 +32,7 @@ Nariz|i8aGIwnyeic|10,50
 Pleura|1TeK1_MKuOM|55,76
 Pulmão|cCLkfcqarQw|55,64`),
 
-sistema("cardiovascular", "Sistema Cardiovascular", "🫀", "#b02a37", ["r79Wpn1TrL0"], `
+sistema("cardiovascular", "Sistema Cardiovascular", "🫀", "#c92a3f", ["r79Wpn1TrL0"], `
 Aorta|w65_Vr2Dm-k|18,52
 Artéria|yhGzNtYctJQ|75,62
 Artéria coronária|H5RSgekerZQ|52,52
@@ -52,7 +52,7 @@ Veia|g5VukioOThA|75,38
 Veia cava|GuPQRKkGe34|24,36
 Valva Tricúspide|SiOkUpBnxeA`),
 
-sistema("digestorio", "Sistema Digestório", "🍎", "#a84300", ["trQBc4awdkM", "0kh4VuRyzdw", "DjRu7-mRGcA"], `
+sistema("digestorio", "Sistema Digestório", "🍎", "#bd530c", ["trQBc4awdkM", "0kh4VuRyzdw", "DjRu7-mRGcA"], `
 Ânus|pU6vuB0x8jY|95,50
 Apêndice|R6OF6QbQPh0|82,36
 Boca|cApT_-THBqQ|10,48
@@ -73,7 +73,7 @@ Língua|bM1XVKmxnpU|11,52
 Pâncreas|S5NWgJbbKwg|55,55
 Reto|BurFSvlMwWQ|89,50`),
 
-sistema("nervoso", "Sistema Nervoso", "🧠", "#6741a5", ["kZY49Aq_U-g", "VZOAvF71XkE"], `
+sistema("nervoso", "Sistema Nervoso", "🧠", "#7c3fc4", ["kZY49Aq_U-g", "VZOAvF71XkE"], `
 Aracnoide|1J81D538r7I|12,62
 Axônios|zQPnnTdNFow
 Bainha de Mielina|QlnFfr4vM08
@@ -102,7 +102,7 @@ Tálamo|HKW4_aCh8kI|43,52
 Telencéfalo|6YIV9vPhZFI|28,25
 Terceiro ventrículo|DnwHmHkPp2A|45,45`),
 
-sistema("linfatico", "Sistema Linfático", "🛡️", "#2b7a3d", ["FPFNH3EuCkw", "2UuisuXRz-M"], `
+sistema("linfatico", "Sistema Linfático", "🛡️", "#1d8049", ["FPFNH3EuCkw", "2UuisuXRz-M"], `
 Baço|dScGIrGe-50|45,62
 Cisterna do quilo|CruHzsMNrwA|55,50
 Ductos linfáticos|jS6vDViXRbM|27,52
@@ -116,7 +116,7 @@ Tonsilas Palatinas|kyfpPQF29t8
 Tonsilas Linguais|veWAMLNkP8s
 Vasos Linfáticos|iXx6Rr87dnw`),
 
-sistema("endocrino", "Sistema Endócrino", "⚗️", "#8a5a00", ["ib12BgX7vgY", "Xm2Y2JgFYCM"], `
+sistema("endocrino", "Sistema Endócrino", "⚗️", "#8a6a00", ["ib12BgX7vgY", "Xm2Y2JgFYCM"], `
 Andrógeno|MefTukdEXXw
 Calcitonina|_1sQbxyDqmg
 Estrógeno|j1UpUn6tElc
@@ -138,7 +138,7 @@ Proteína|TJ8gT7AzDO4
 Testosterona|kTCEJulndsI`),
 
 // Há um vídeo de introdução marcado para refazer: px4Hj3LhJaM
-sistema("reprodutor", "Sistema Reprodutor", "🧬", "#a61e6e", ["RgsbV8ZYgpc"], `
+sistema("reprodutor", "Sistema Reprodutor", "🧬", "#bc2f70", ["RgsbV8ZYgpc"], `
 Clitóris|dqMMHpsDKjo|70,25
 Colo Uterino|binzvCvI0DM|38,25
 Corpo do pênis|8ikQ-hwl2fM|68,72
@@ -166,7 +166,7 @@ Vagina|6hayQ_8Pr80|50,25
 Fímbrias|Mu1EklMSMbY`),
 
 // Há um vídeo de introdução marcado para refazer: 4J4jYRL7SE4
-sistema("urinario", "Sistema Urinário", "💧", "#1c5fa8", ["um19230dA-g"], `
+sistema("urinario", "Sistema Urinário", "💧", "#2563c9", ["um19230dA-g"], `
 Artéria renal|aorw4tvDN9k|27,42|V3rY0JutApM
 Bexiga|VvAjBO9_NTA|75,50
 Néfron|Zj88BOTfcQw|22,72|PQUN0Rs_x5E
@@ -175,7 +175,7 @@ Ureteres|HxajE2lsnng|55,42
 Uretra|JDCySjCsnGs|88,50
 Veia renal|fw_eJWL8qq8|34,58`),
 
-sistema("tegumentar", "Sistema Tegumentar", "✋", "#8d4a32", ["ltae9BplNLw", "eY3xjmYjedw"], `
+sistema("tegumentar", "Sistema Tegumentar", "✋", "#8d5a3a", ["ltae9BplNLw", "eY3xjmYjedw"], `
 Derme|mKWM9Y0WPUU|55,30
 Epiderme|2FWwkwrA5Lc|32,30
 Glândulas ceruminosas|otTOjd08i2A
@@ -185,7 +185,7 @@ Pelo|jqbFYJ2IT0Y|12,55
 Unhas|DrmsUGkwJpI
 Glândula sudorípara|T7dSR358XeI`),
 
-sistema("esqueletico", "Sistema Esquelético", "🦴", "#495867", [], `
+sistema("esqueletico", "Sistema Esquelético", "🦴", "#5f6b7a", [], `
 Cíngulo dos membros superiores|BmM_Q-wH7nE|20,66
 Clavícula|Ib3pEGRYSUM|19,42
 Coluna Vertebral|u2I1VC3A9Ac|40,50
@@ -205,7 +205,7 @@ Membros superiores|b6wJ-aWR8wo
 Ossículos da audição|WlUB3teib1A
 Fíbula|IXG05prPVkg`),
 
-sistema("sentidos", "Órgãos dos Sentidos", "👁️", "#3b4cca", [], `
+sistema("sentidos", "Órgãos dos Sentidos", "👁️", "#a86200", [], `
 Audição|hAWOhlfqL9I|40,22
 Olfato|ZJd-d0sCO34|48,50
 Paladar|znHIsSkScU8|62,50
@@ -215,6 +215,10 @@ Visão|ZvQ2GnUKAQw|35,40`)
 
 /* Texto exibido abaixo do vídeo. Chave = nome do órgão sem acentos, com hífens. */
 const DESCRICOES = {
+  "esqueleto-axial": {
+    texto: "O esqueleto axial forma o eixo central do corpo humano e é composto por 80 ossos. Compreende o crânio (ossos cranianos e da face), a coluna vertebral, o osso hioide e a caixa torácica (costelas e esterno). Sua função principal é proteger os órgãos vitais, como o encéfalo, a medula espinal e o coração, além de sustentar a postura do corpo.",
+    referencia: ""
+  },
   "alveolos": {
     texto: "Sacos localizados no final dos bronquíolos respiratórios, onde é realizada as trocas gasosas ou hematose (entrada de oxigênio e saída de gás carbônico).",
     referencia: "ZORZI, Rafael; STARLING, Iriam Gomes. Corpo Humano: órgãos, sistemas e funcionamento. Rio de Janeiro: Senac Nacional, 2010. 232 p."
@@ -225,6 +229,7 @@ const DESCRICOES = {
    Chave = "quem-somos" ou o id do sistema (ex.: "respiratorio", "cardiovascular").
    Para os órgãos, use DESCRICOES acima. */
 const TEXTOS = {
+  "digestorio": { texto: "Conheça a visão geral do sistema digestório: da mastigação na boca à absorção de nutrientes e eliminação de resíduos. Assista ao vídeo em Libras e clique nos órgãos ou pontos interativos.", referencia: "" },
   "quem-somos": { texto: "", referencia: "" },
   "respiratorio": { texto: "", referencia: "" }
 };

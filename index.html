@@ -10,14 +10,17 @@
 </head>
 <body>
   <button class="pular" id="pular">Pular para o conteúdo</button>
-  <header class="topo">
+  <header class="topo"><div>
     <a href="#/" class="marca"><img src="assets/marca/logo.png" alt="Projeto Lonjí, página inicial"></a>
-    <details id="menu"><summary>sistemas <span aria-hidden="true">▾</span></summary><nav id="menu-lista" aria-label="Sistemas"></nav></details>
-  </header>
+    <nav class="links" aria-label="Principal"><a href="#/">Início</a><a href="#/projeto">Sobre o Projeto</a><a href="#/contato">Contato</a></nav>
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar órgão ou sistema..." aria-label="Buscar órgão ou sistema" autocomplete="off"><div id="achados" aria-live="polite"></div></div>
+    <details id="menu"><summary>Explorar Sistemas <span aria-hidden="true">▾</span></summary><nav id="menu-lista" aria-label="Sistemas"></nav></details>
+  </div></header>
   <main id="app" tabindex="-1"></main>
   <footer>
-    <nav aria-label="Institucional"><a href="#/quem-somos">Quem Somos</a> | <a href="#/projeto">O projeto</a> | <a href="#/contato">Contato</a></nav>
-    <div class="apoio">Apoio: <img src="assets/marca/apoio.png" alt="Instituto Federal de Pernambuco, Campus Pesqueira, e CNPq"></div>
+    <p>Realização e Apoio</p>
+    <div class="apoio"><img src="assets/marca/ufrn.png" alt="UFRN CERES"><img class="if" src="assets/marca/apoio.png" alt="Instituto Federal de Pernambuco, Campus Pesqueira, e CNPq"></div>
+    <small>© Projeto Lonjí — Universidade Federal do Rio Grande do Norte (UFRN) • CERES • IFPE • CNPq</small>
   </footer>
   <noscript><p>Ative o JavaScript para usar o glossário.</p></noscript>
   <script src="data.js"></script>

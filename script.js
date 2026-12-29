@@ -41,66 +41,129 @@ function comTexto(ids, chave, faixa, titulo, rotulo) {
   </div>`;
 }
 
+const ORDEM = ["respiratorio","cardiovascular","digestorio","nervoso","esqueletico","urinario","linfatico","endocrino","reprodutor","tegumentar","sentidos"];
+
 function telaInicial() {
   return `
-  <h1>Seja bem-vindo!</h1>
-  <p style="margin:1rem 0">Escolha um sistema do corpo humano no menu <b>sistemas</b>, no alto da página.</p>
-  ${comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Quem somos", "Versão")}`;
+  <div class="heroi">
+    <div>
+      <p class="selo">👋 Acessibilidade em Libras</p>
+      <h1>Glossário Interativo do Corpo Humano em Libras</h1>
+      <p>Uma plataforma educacional acessível para o aprendizado de anatomia e biologia, desenvolvida para promover a inclusão científica da comunidade surda.</p>
+      <div class="barra">
+        <button class="botao principal" data-ir="sistemas">Começar pelos Sistemas →</button>
+        <button class="botao" data-ir="apresentacao">Assista à Apresentação</button>
+      </div>
+    </div>
+    <div class="cartao" id="apresentacao" tabindex="-1">${video(QUEM_SOMOS, "Quem somos: vídeo de apresentação")}</div>
+  </div>
+  <section id="sistemas" tabindex="-1">
+    <h2>Escolha um sistema do corpo humano</h2>
+    <ul class="cards">${ORDEM.map(id => SISTEMAS.find(s => s.id === id)).map(s => `
+      <li><a class="card" style="--cor:${s.cor}" href="#/sistema/${s.id}">
+        <span aria-hidden="true">${s.icone}</span>
+        <div><strong>${s.nome}</strong><small>Explorar órgãos →</small></div></a></li>`).join("")}
+    </ul>
+  </section>`;
 }
+
+const trilha = itens => `<nav class="trilha" aria-label="Você está em"><a href="#/">Início</a> › <a href="#/sistemas">Sistemas</a> › ${itens}</nav>`;
+
+const cabecalho = (icone, titulo, sub) =>
+  `<div class="cab"><span aria-hidden="true">${icone}</span><div><h1>${titulo}</h1><small>${sub}</small></div></div>`;
 
 function telaSistema(s) {
   const pontos = s.orgaos.map((o, i) => !o.hotspot ? "" :
     `<a class="ponto" style="top:${o.hotspot.top}%;left:${o.hotspot.left}%"
       href="#/orgao/${s.id}/${o.id}" aria-label="${o.nome}">${i + 1}<span aria-hidden="true">${o.nome}</span></a>`).join("");
   return `
-  <h1>${s.icone} ${s.nome}</h1>
-  <div class="barra">
-    ${s.intro.length
-      ? `<button class="botao" id="ver-intro" aria-expanded="false">▶ Ver apresentação do sistema</button>`
-      : `<p>A apresentação em Libras deste sistema ainda não está disponível.</p>`}
-    <button class="botao" id="modo-editor" aria-pressed="${editor}" title="Atalho: Shift+E">📍 Modo Posicionar Pontos</button>
-  </div>
-  <div id="intro" hidden></div>
-  <output class="saida" style="display:${editor ? "block" : "none"}" aria-live="polite">Clique na imagem para copiar as coordenadas.</output>
-  <div class="duas">
-    ${figura(s.imagem, "Ilustração anatômica: " + s.nome, s.icone, pontos)}
-    <section aria-label="Órgãos e conceitos">
+  ${trilha(s.nome)}
+  <div class="tres">
+    <div class="a-cab">
+      ${cabecalho(s.icone, s.nome, `${s.orgaos.length} itens interativos • Apresentação em Libras`)}
+      <a class="botao" href="#/sistemas">← Voltar para Sistemas</a>
+      <p>${TEXTOS[s.id]?.texto || "Assista ao vídeo em Libras e clique nos órgãos ou pontos interativos."}</p>
+    </div>
+    <div class="a-lista">
+      <h2>Órgãos do Sistema</h2>
       <ol class="lista">${s.orgaos.map((o, i) =>
         `<li><a href="#/orgao/${s.id}/${o.id}"><b>${i + 1}</b>${o.nome}</a></li>`).join("")}</ol>
+    </div>
+    <section class="a-video">
+      <h2>Apresentação em Libras</h2>
+      ${s.intro.length ? video(s.intro[0], "Apresentação: " + s.nome) + opcoes(s.intro, "Parte")
+        : `<p class="sem-video">A apresentação em Libras deste sistema ainda não está disponível.</p>`}
+    </section>
+    <section class="a-figura">
+      <h2>Anatomia do Sistema</h2>
+      <div class="cartao">
+        <p class="selo">📍 Pontos interativos (clique para explorar)</p>
+        ${figura(s.imagem, "Ilustração anatômica: " + s.nome, s.icone, pontos)}
+      </div>
+      <output class="saida" style="display:${editor ? "block" : "none"}" aria-live="polite">Clique na imagem para copiar as coordenadas.</output>
+      <button class="botao discreto" id="modo-editor" aria-pressed="${editor}" title="Atalho: Shift+E">Modo Posicionar Pontos</button>
     </section>
   </div>`;
 }
 
 function telaOrgao(s, i) {
   const o = s.orgaos[i];
-  const vizinho = (item, texto) => item
-    ? `<a class="botao" href="#/orgao/${s.id}/${item.id}">${texto}<br><small>${item.nome}</small></a>`
-    : `<span class="botao" aria-disabled="true">${texto}</span>`;
   const info = DESCRICOES[o.id];
+  const vizinho = (item, texto) => item
+    ? `<a class="vizinho" href="#/orgao/${s.id}/${item.id}"><b>${texto}</b><small>${item.nome}</small></a>` : "";
   return `
-  <div class="palco">
-    <div>${video(o.videos[0], o.nome + ": explicação em Libras")}${opcoes(o.videos, "Versão")}</div>
-    <div class="painel">
-      <a class="seta" href="#/sistema/${s.id}" aria-label="Voltar para o ${s.nome}">⬅ Voltar</a>
-      ${figura(o.imagem, "Imagem: " + o.nome, s.icone, "", "quadrada")}
+  ${trilha(`<a href="#/sistema/${s.id}">${s.nome}</a> › ${o.nome}`)}
+  <div class="tres">
+    <div class="a-cab">
+      ${cabecalho(s.icone, o.nome, `${s.nome} • Vídeo em Libras`)}
+      <a class="botao" href="#/sistema/${s.id}">← Voltar para ${s.nome}</a>
+      <p>${info?.texto || "Espaço para o texto explicativo."}</p>
+      ${info?.referencia ? `<p><small>Referência: ${info.referencia}</small></p>` : ""}
     </div>
-  </div>
-  <div class="texto">
-    <div><p class="faixa">Em ${s.nome}</p><h1>${o.nome}</h1></div>
-    <div><p>${info ? info.texto : "Descrição em breve."}</p>
-      ${info ? `<p>Referência: ${info.referencia}</p>` : ""}</div>
-  </div>
-  <nav class="anterior-proximo" aria-label="Outros órgãos do sistema">
-    ${vizinho(s.orgaos[i - 1], "⬅ Órgão Anterior")}
-    ${vizinho(s.orgaos[i + 1], "Próximo Órgão ➡")}
-  </nav>`;
+    <nav class="a-lista" aria-label="Outros órgãos do sistema">
+      ${vizinho(s.orgaos[i - 1], "← Órgão Anterior")}
+      ${vizinho(s.orgaos[i + 1], "Próximo Órgão →")}
+    </nav>
+    <section class="a-video">
+      <h2>Sinal em Libras: ${o.nome}</h2>
+      ${video(o.videos[0], o.nome + ": explicação em Libras")}${opcoes(o.videos, "Versão")}
+    </section>
+    <section class="a-figura">
+      <h2>Ilustração Anatômica</h2>
+      <div class="cartao">${figura(o.imagem, "Imagem: " + o.nome, s.icone, "", "quadrada")}</div>
+    </section>
+  </div>`;
 }
 
 const PAGINAS = {
   "quem-somos": ["Quem somos", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Quem somos", "Versão")],
-  "projeto": ["O projeto", () => `<p>Glossário em Libras sobre os sistemas do corpo humano. (Edite este texto em script.js.)</p>`],
+  "projeto": ["Sobre o Projeto", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Quem somos", "Versão")],
   "contato": ["Contato", () => `<p>Informe aqui o e-mail da equipe. (Edite este texto em script.js.)</p>`]
 };
+
+const busca = document.getElementById("busca");
+const achados = document.getElementById("achados");
+const INDICE = SISTEMAS.flatMap(s => [
+  { nome: s.nome, de: "Sistema", url: `#/sistema/${s.id}` },
+  ...s.orgaos.map(o => ({ nome: o.nome, de: s.nome, url: `#/orgao/${s.id}/${o.id}` }))
+]);
+// Busca sem diferenciar acentos ou maiúsculas
+busca.addEventListener("input", () => {
+  const q = slug(busca.value);
+  const r = q ? INDICE.filter(x => slug(x.nome).includes(q)).slice(0, 8) : [];
+  achados.innerHTML = r.map(x => `<a href="${x.url}">${x.nome}<small>${x.de}</small></a>`).join("")
+    || (q ? "<p>Nada encontrado.</p>" : "");
+});
+busca.addEventListener("keydown", e => {
+  if (e.key === "Enter") achados.querySelector("a")?.click();
+  if (e.key === "Escape") { busca.value = ""; achados.innerHTML = ""; }
+});
+
+function ir(id) {
+  const el = document.getElementById(id);
+  el?.scrollIntoView();
+  el?.focus({ preventScroll: true });
+}
 
 function renderizar() {
   const [, tela, idSistema, idOrgao] = location.hash.split("/");
@@ -128,6 +191,8 @@ function renderizar() {
     h1.focus({ preventScroll: true });
   }
   primeiraCarga = false;
+  if (tela === "sistemas") ir("sistemas");
+  busca.value = ""; achados.innerHTML = "";
 }
 
 function alternarEditor() {
@@ -141,18 +206,7 @@ app.addEventListener("click", e => {
 
   if (alvo?.id === "modo-editor") return alternarEditor();
 
-  if (alvo?.id === "ver-intro") {
-    const s = SISTEMAS.find(x => x.id === location.hash.split("/")[2]);
-    const caixa = document.getElementById("intro");
-    const abrir = caixa.hidden;
-    caixa.hidden = !abrir;
-    // Fechar apaga o iframe e para o vídeo
-    caixa.innerHTML = abrir
-      ? comTexto(s.intro, s.id, "Apresentação", s.nome, "Parte") : "";
-    alvo.setAttribute("aria-expanded", abrir);
-    alvo.textContent = abrir ? "✖ Fechar apresentação" : "▶ Ver apresentação do sistema";
-    return;
-  }
+  if (alvo?.dataset.ir) return ir(alvo.dataset.ir);
 
   if (alvo?.dataset.video) {
     const grupo = alvo.parentElement;
@@ -179,7 +233,7 @@ app.addEventListener("click", e => {
 });
 
 document.addEventListener("keydown", e => {
-  if (e.shiftKey && e.key.toLowerCase() === "e") alternarEditor();
+  if (e.target !== busca && e.shiftKey && e.key.toLowerCase() === "e") alternarEditor();
 });
 document.getElementById("pular").addEventListener("click", () => app.focus());
 window.addEventListener("hashchange", renderizar);
