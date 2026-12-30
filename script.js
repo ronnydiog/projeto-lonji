@@ -135,10 +135,26 @@ function telaOrgao(s, i) {
   </div>`;
 }
 
+const EQUIPE = [["Aguida Layse", "Aguida.jpg", "http://lattes.cnpq.br/1019835199440406"], ["Bruna Campos", "Bruna_Campos.jpg", "http://lattes.cnpq.br/1326027713029199"], ["Bruna Yuri", "Bruna_Yuri.jpg", "http://lattes.cnpq.br/6466251166071227"], ["Evellyn Lapa", "Evelin.jpg", "http://lattes.cnpq.br/8023950012937993"], ["Ines Santos", "Ines.jpg", "http://lattes.cnpq.br/7279933907794147"], ["Ivanildo Junior", "Ivanildo.jpg", "http://lattes.cnpq.br/9225718476084171"], ["Nathalia Roberta", "Roberta.jpg", "http://lattes.cnpq.br/7013410484855387"], ["Ronny Diogenes", "Ronny.jpg", "http://lattes.cnpq.br/3040702749407728"], ["Manuela Siqueira", "Manuela_de_siqueira_freire.jpg", "http://lattes.cnpq.br/9162462115526868"], ["Mercia Alcântara", "mercia.jpg", "http://lattes.cnpq.br/2636155481388130"], ["Otávio Washington", "otavio.jpg", "http://lattes.cnpq.br/0454917383846385"], ["Pedro Danilo", "Pedro.jpg", "http://lattes.cnpq.br/4750860047696712"], ["Verônica Almeida", "Veronica.jpg", "http://lattes.cnpq.br/8881462591260431"]];
+const PROJETO = [
+ "Devido à falta de termos técnicos da anatomia e fisiologia humana em Libras, o NAPNE do IFPE Pesqueira verificou a necessidade de proporcionar a inclusão comunicacional aos surdos e profissionais da área de biologia e saúde. Isto acontece, pois na maioria das aulas o estudante com surdez não dispõe de um vocabulário técnico específico para alguns termos, como por exemplo: esqueleto axial, meninges, timo, aorta e outros.",
+ "Vendo essa realidade, o Instituto Federal de Educação, Ciência e Tecnologia de Pernambuco, se propôs a planejar e executar o Projeto Lonjí. Este teve por objetivo: Proporcionar acessibilidade comunicacional aos estudantes surdos, do ensino médio, da área de saúde e profissionais dessas áreas, através da criação e disponibilização de um glossário virtual de anatomia e fisiologia humana em Libras.",
+ "Para isso, catalogamos os sinais de vários órgãos do corpo humano dos seus principais sistemas, e, criamos sinais para os termos que não tinham um equivalente em Libras. Um estudante surdo do IFPE foi responsável por essa parte de criação. Além disso, acrescentamos informações sobre a função desses órgãos.",
+ "Todo esse projeto foi financiado pelo CNPq.",
+ "O nome do Lonjí foi escolhido refletindo o contexto em que o trabalho está inserido. A cidade de Pesqueira, local de execução dos trabalhos, tem uma reserva indígena com um valor histórico-social imensurável e foi pensando em trazer um pouco do contexto da comunidade local que escolhemos um nome indígena. A palavra Lonjí, além de ser indígena, foi escolhido, porque significa “visão”, o que remete à língua de sinais, que é visual-espacial.",
+ "Este glossário, está auxiliando alunos do ensino médio e superior, intérpretes de libras e professores que necessitam se comunicar em Libras de uma maneira mais específica com estudantes surdos.",
+ "Para a execução do projeto, uma equipe de 11 pessoas se empenharam para planejar e produzir o glossário, dentre esses participaram estudantes do bacharelado em enfermagem do campus Pesqueira do IFPE, um aluno surdo, um intérprete de Libras e uma pedagoga."
+];
+
 const PAGINAS = {
-  "quem-somos": ["Quem somos", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Quem somos", "Versão")],
-  "projeto": ["Sobre o Projeto", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Quem somos", "Versão")],
-  "contato": ["Contato", () => `<p>Informe aqui o e-mail da equipe. (Edite este texto em script.js.)</p>`]
+  "quem-somos": ["Quem Somos", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Nossa equipe", "Versão") +
+    `<p>Conheça cada um de nós pelo currículo Lattes.</p><ul class="equipe">${EQUIPE.map(([n, f, l]) =>
+      `<li><img src="assets/equipe/${f}" alt="Foto de ${n}" loading="lazy"><b>${n}</b>
+       <a href="${l}" target="_blank" rel="noopener" aria-label="Currículo Lattes de ${n}">Currículo Lattes</a></li>`).join("")}</ul>`],
+  "projeto": ["O Projeto", () => `<div class="projeto"><img src="assets/marca/logo_vertical.png" alt="Projeto Lonjí">
+    <div>${PROJETO.map(p => `<p>${p}</p>`).join("")}</div></div>`],
+  "contato": ["Contato", () => `<p>O Projeto Lonjí foi desenvolvido no IFPE, Campus Pesqueira.</p>
+    <p><a class="botao" href="https://www.ifpe.edu.br/campus/pesqueira" target="_blank" rel="noopener">Site do IFPE Pesqueira</a></p>`]
 };
 
 const busca = document.getElementById("busca");

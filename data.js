@@ -120,10 +120,10 @@ sistema("endocrino", "Sistema Endócrino", "⚗️", "#8a6a00", ["ib12BgX7vgY"],
 Andrógeno|MefTukdEXXw
 Calcitonina|_1sQbxyDqmg
 Estrógeno|j1UpUn6tElc
-Glândula Tireoide|izfzb08V0Ek|15.5,50
-Glândulas suprarrenais|hfLXR7JzElE|34.5,46
+Glândula Tireoide|izfzb08V0Ek|34,49
+Glândulas suprarrenais|hfLXR7JzElE|73,44
 Glicose|jd4_93yuIZw
-Hipófise|li3YcurTtIU|7.5,53
+Hipófise|li3YcurTtIU|20,49
 Hormônio Antidiurético (ADH)|53r2DTmjPOc
 Hormônio do Crescimento Humano (HGH)|zbGD0Tuo-eo
 Hormônio Folículo Estimulante (FSH)|3lTHC2oXFAw
@@ -133,7 +133,7 @@ Insulina|QhBav8rX5Jk
 Ocitocina|SnMhkvgmmM8
 Progesterona|lfGUPGGUjI8
 Triglicerídeos|w4zenlrWwnA
-Glândula Pineal|NcB53RjYPrk|5,47
+Glândula Pineal|NcB53RjYPrk|14,49
 Proteína|TJ8gT7AzDO4
 Testosterona|kTCEJulndsI`),
 
@@ -178,11 +178,11 @@ Veia renal|fw_eJWL8qq8|35,58`),
 sistema("tegumentar", "Sistema Tegumentar", "✋", "#8d5a3a", ["ltae9BplNLw"], `
 Derme|mKWM9Y0WPUU
 Epiderme|2FWwkwrA5Lc
-Glândulas ceruminosas|otTOjd08i2A|9.5,55.5
+Glândulas ceruminosas|otTOjd08i2A|19,43
 Glândulas sebáceas|GINm4cqTrZI
-Pele|hf8UmdxQJF0|25,34
-Pelo|jqbFYJ2IT0Y|3.5,50
-Unhas|DrmsUGkwJpI|57.5,69
+Pele|hf8UmdxQJF0|44,42
+Pelo|jqbFYJ2IT0Y|10,49
+Unhas|DrmsUGkwJpI|93,81
 Glândula sudorípara|T7dSR358XeI`),
 
 sistema("esqueletico", "Sistema Esquelético", "🦴", "#5f6b7a", ["tjINnFOWbRQ"], `
@@ -215,6 +215,12 @@ Visão|ZvQ2GnUKAQw|20,17.5`)
 
 /* Texto exibido abaixo do vídeo. Chave = nome do órgão sem acentos, com hífens. */
 const DESCRICOES = {
+  "tato": { texto: "Nas sensações táteis, é resultado da estimulação de receptores táteis na pele, seja por meio de pressão, vibração, coceira, cócegas, estímulo térmico (quente e frio) ou até mesmo de dor.", referencia: "" },
+  "olfato": { texto: "O olfato descreve os cheiros.", referencia: "" },
+  "paladar": { texto: "O paladar, inclui a língua para que haja uma total localização dos 5 sabores: doce, salgado, ácido e amargo. O paladar e o olfato trabalham juntos quando é para distinguir odores ou comida podre.", referencia: "" },
+  "visao": { texto: "A visão é onde se encontra mais da metade dos receptores sensitivos do corpo.", referencia: "" },
+  "audicao": { texto: "A audição descreve sons e equilíbrio para o cérebro através de vibrações produzidas pelo tímpano.", referencia: "" },
+  "rim-rins": { texto: "Os rins são órgãos muito vascularizados. Cerca de 1,2 litros de sangue passam por eles a cada minuto. Eles eliminam os resíduos metabólicos, drogas e medicamentos do sangue, água e ajudando a manter a sua composição normal.", referencia: "" },
   "esqueleto-axial": {
     texto: "O esqueleto axial forma o eixo central do corpo humano e é composto por 80 ossos. Compreende o crânio (ossos cranianos e da face), a coluna vertebral, o osso hioide e a caixa torácica (costelas e esterno). Sua função principal é proteger os órgãos vitais, como o encéfalo, a medula espinal e o coração, além de sustentar a postura do corpo.",
     referencia: ""
@@ -229,7 +235,52 @@ const DESCRICOES = {
    Chave = "quem-somos" ou o id do sistema (ex.: "respiratorio", "cardiovascular").
    Para os órgãos, use DESCRICOES acima. */
 const TEXTOS = {
-  "digestorio": { texto: "Conheça a visão geral do sistema digestório: da mastigação na boca à absorção de nutrientes e eliminação de resíduos. Assista ao vídeo em Libras e clique nos órgãos ou pontos interativos.", referencia: "" },
-  "quem-somos": { texto: "", referencia: "" },
-  "respiratorio": { texto: "", referencia: "" }
+  "cardiovascular": {
+    "texto": "O sistema cardiovascular, é responsável pela circulação do sangue por todo o corpo, para que haja o devido transporte de nutrientes e oxigênio. Esse transporte ocorre por veias, artérias, arteríolas e capilares que se ramificam e se interligam por todo o corpo. Há também transporte de gases, resíduos, hormônios, calor e mecanismos de defesa. A circulação pode ocorrer do corpo para o coração, ou do coração para o pulmão, tais circulações chamam-se: grande circulação ou circulação sistêmica e pequena circulação ou circulação pulmonar, respectivamente.",
+    "referencia": ""
+  },
+  "digestorio": {
+    "texto": "O sistema digestório mede aproximadamente, 10 a 11 metros de comprimento. É responsável por absorver os nutrientes presentes nos alimentos que são ingeridos, para o crescimento de diversos tecidos corporais e reparação dos tecidos danificados, ou seja, responsável pelo crescimento e desenvolvimento humano.",
+    "referencia": ""
+  },
+  "endocrino": {
+    "texto": "O sistema endócrino é formado por diversas glândulas que se localizam em diferentes partes do corpo. Essas glândulas têm como princípio a produção de hormônios, que por meio da circulação sanguíneas percorrem todo o corpo. Cada glândula tem suas características escretoras específicas e apesar de estarem distantes umas das outras, elas se interligam fisiologicamente mantendo uma intercomunicação entre si.",
+    "referencia": ""
+  },
+  "esqueletico": {
+    "texto": "O sistema Esquelético humano é uma estrutura viva que tem a capacidade de crescer, ajustar-se e refazer-se. O esqueleto cresce simultaneamente com as demais estruturas do corpo. Tem por funções: Sustentação: fornece uma estrutura para o corpo, sustenta os tecidos moles, pontos de fixação dos tendões e da maioria dos músculos. Proteção: protege os órgãos internos de lesões. Movimento: os músculos esqueléticos estão unidos aos ossos, permitindo os movimentos. Reserva de minerais: como o cálcio e o fósforo. Produção de células do sangue: em alguns ossos são produzidos células tais como, leucócitos, plaquetas, entre outras.",
+    "referencia": ""
+  },
+  "reprodutor": {
+    "texto": "O sistema reprodutor é constituído por uma divisão resultante da diferenciação de sexos, masculino e feminino, partindo do princípio de assegurar a continuidade da espécie. No homem desenvolvem os testículos, produzem hormônios, além de conter os epidídimos, glândulas, vesículas, escroto, pênis as células germinativas (espermatozoides). Nas mulheres desenvolvem os ovários, produzem os hormônios. Incluindo as tubas uterinas, o útero, a vagina e a vulva e seus gametas (ovócitos).",
+    "referencia": ""
+  },
+  "respiratorio": {
+    "texto": "O sistema respiratório fornece oxigênio e remove gás carbônico do organismo, auxiliando as células no metabolismo, atuando em conjunto com o sistema circulatório. O sistema respiratório também está envolvido com a vocalização.",
+    "referencia": ""
+  },
+  "tegumentar": {
+    "texto": "O sistema Tegumentar é a parte exterior do corpo, é constituído por pele (maior órgão do corpo), unhas, pelos glândulas. Dada sua visibilidade, a pele reflete emoções e alguns aspectos da fisiologia, como evidenciado pelo franzido , pela cor da face e pelo suor. Ressaltando a importância das características e funções dos seus acessórios - unhas, pelos, glândulas - para funcionamento e compreensão do sistema como um todo.",
+    "referencia": ""
+  },
+  "urinario": {
+    "texto": "O sistema urinário tem por função primordial a filtragem do sangue do corpo, eliminando substâncias tóxicas para o organismo através da urina. Os rins são órgãos muito vascularizados. Cerca de 1,2 litros de sangue passam por eles a cada minuto. Eles eliminam os resíduos metabólicos, drogas e medicamentos do sangue, além de água, ajudando a manter a sua composição normal.",
+    "referencia": ""
+  },
+  "sentidos": {
+    "texto": "Os sentidos do corpo humano têm a função de definir as sensações. São eles: paladar, olfato, visão e audição e o tato. Nas sensações táteis, é resultado da estimulação de receptores táteis na pele, seja por meio de pressão, vibração, coceira, cócegas, estímulo térmico (quente e frio) ou até mesmo de dor. O olfato descreve os cheiros. O paladar, inclui a língua para que haja uma total localização dos 5 sabores: doce, salgado, ácido e amargo. O paladar e o olfato trabalham juntos quando é para distinguir odores ou comida podre. A visão é onde se encontra mais da metade dos receptores sensitivos do corpo. A audição descreve sons e equilíbrio para o cérebro através de vibrações produzidas pelo tímpano.",
+    "referencia": ""
+  },
+  "quem-somos": {
+    "texto": "Desde outubro de 2014 a nossa equipe vem trabalhando na elaboração e execução do projeto Lonjí. Entre nós há estudantes do curso de bacharelado em enfermagem, aluno surdo de curso técnico, pedagoga, administradores, especialistas e intérpretes de Libras.",
+    "referencia": ""
+  },
+  "nervoso": {
+    "texto": "O Sistema Nervoso é o principal sistema que comanda e faz comunicação com os demais sistemas. As ações, pensamentos, emoções e as atividades do corpo são controlados por este sistema. As células se comunicam através de sinais elétricos, que são ágeis e específicos e geram respostas imediatas.",
+    "referencia": ""
+  },
+  "linfatico": {
+    "texto": "O sistema linfático é composto por uma rede de capilares e vasos coletores (vasos linfáticos). Esses vasos recebem o líquido tecidual (linfa) do corpo e o transportam para o sistema cardiovascular. É formado também pelos linfonodos, que filtram os líquidos acumulados pelos vasos, e por complexos órgãos linfoides. Este sistema também é um importante elemento do sistema imunológico, pois ajuda as células de defesa na proteção contra microrganismos, tais como bactérias e vírus.",
+    "referencia": ""
+  }
 };
