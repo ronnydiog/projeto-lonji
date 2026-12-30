@@ -152,7 +152,7 @@ const PAGINAS = {
       `<li><img src="assets/equipe/${f}" alt="Foto de ${n}" loading="lazy"><b>${n}</b>
        <a href="${l}" target="_blank" rel="noopener" aria-label="Currículo Lattes de ${n}">Currículo Lattes</a></li>`).join("")}</ul>`],
   "projeto": ["O Projeto", () => `<div class="projeto"><img src="assets/marca/logo_vertical.png" alt="Projeto Lonjí">
-    <div>${PROJETO.map(p => `<p>${p}</p>`).join("")}</div></div>`],
+    <div>${video("kYGFBJE0wbU", "O Projeto: apresentação em Libras")}${PROJETO.map(p => `<p>${p}</p>`).join("")}</div></div>`],
   "contato": ["Contato", () => `<p>O Projeto Lonjí foi desenvolvido no IFPE, Campus Pesqueira.</p>
     <p><a class="botao" href="https://www.ifpe.edu.br/campus/pesqueira" target="_blank" rel="noopener">Site do IFPE Pesqueira</a></p>`]
 };

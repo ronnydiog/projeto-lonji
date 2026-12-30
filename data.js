@@ -215,12 +215,18 @@ Visão|ZvQ2GnUKAQw|20,17.5`)
 
 /* Texto exibido abaixo do vídeo. Chave = nome do órgão sem acentos, com hífens. */
 const DESCRICOES = {
+  "arteria-renal": { texto: "São dois vasos sanguíneos que são responsáveis pelo aporte de sangue para os rins.", referencia: "CARDOZO, Marco Aurélio. Doenças Vasculares: Estenose da artéria renal. Acesso em: 25 fev. 2015." },
+  "bexiga": { texto: "É um órgão muscular oco, situado na cavidade pélvica. Recebe a urina por 2 ureteres e armazena a urina até ela ser excretada através da uretra. Nos homens, está diretamente na frente do reto e, nas mulheres, está na frente da vagina.", referencia: "TORTORA, Gerard J.; DERRICKSON, Bryan. Corpo Humano: fundamentos de anatomia e fisiologia. 8. ed. Porto Alegre: Artmed, 2012." },
+  "nefron": { texto: "São as unidades funcionais dos rins, totalizando aproximadamente um milhão em cada rim. Sua função consiste em filtrar o plasma sanguíneo das substâncias que devem ser eliminadas do organismo.", referencia: "SISTEMARENAL. Sistema Renal: Fisiologia do Néfron. 2009. Acesso em: 24 fev. 2015. ANATOMIA, Aula de. Sistema Urinário: Néfron." },
+  "rim-rins": { texto: "É um par de órgãos em formato de grão de feijão localizado em ambos os lados da coluna vertebral. O rim direito fica um pouco abaixo do esquerdo, porque o fígado ocupa uma grande área acima deste do lado direito.", referencia: "TORTORA, Gerard J.; DERRICKSON, Bryan. Corpo Humano: fundamentos de anatomia e fisiologia. 8. ed. Porto Alegre: Artmed, 2012." },
+  "ureteres": { texto: "São tubos que transportam a urina dos rins para a bexiga. Órgãos pouco calibrosos, os ureteres têm menos de 6 mm de diâmetro e 25 a 30 cm de comprimento. Diferenciam-se em duas partes: abdominal e pélvica.", referencia: "ANATOMIA, Aula de. Sistema Urinário: Ureter. Acesso em: 25 fev. 2015." },
+  "uretra": { texto: "É a porção final do sistema urinário, formada por um pequeno tubo que vai da parte baixa da bexiga urinária ao exterior do corpo. No sexo feminino, a uretra é curta (aproximadamente 4 cm) e se localiza anteriormente à vagina.", referencia: "TORTORA, Gerard J.; DERRICKSON, Bryan. Corpo Humano: fundamentos de anatomia e fisiologia. 8. ed. Porto Alegre: Artmed, 2012. SPENCE, Alexander P. Anatomia Humana Básica. 2. ed. São Paulo: Manole, 1991." },
+  "veia-renal": { texto: "São dois vasos sanguíneos responsáveis pela difusão de sangue renal para o restante do corpo.", referencia: "OLIVEIRA, Marcelo. Veia. Acesso em: 25 fev. 2015." },
   "tato": { texto: "Nas sensações táteis, é resultado da estimulação de receptores táteis na pele, seja por meio de pressão, vibração, coceira, cócegas, estímulo térmico (quente e frio) ou até mesmo de dor.", referencia: "" },
   "olfato": { texto: "O olfato descreve os cheiros.", referencia: "" },
   "paladar": { texto: "O paladar, inclui a língua para que haja uma total localização dos 5 sabores: doce, salgado, ácido e amargo. O paladar e o olfato trabalham juntos quando é para distinguir odores ou comida podre.", referencia: "" },
   "visao": { texto: "A visão é onde se encontra mais da metade dos receptores sensitivos do corpo.", referencia: "" },
   "audicao": { texto: "A audição descreve sons e equilíbrio para o cérebro através de vibrações produzidas pelo tímpano.", referencia: "" },
-  "rim-rins": { texto: "Os rins são órgãos muito vascularizados. Cerca de 1,2 litros de sangue passam por eles a cada minuto. Eles eliminam os resíduos metabólicos, drogas e medicamentos do sangue, água e ajudando a manter a sua composição normal.", referencia: "" },
   "esqueleto-axial": {
     texto: "O esqueleto axial forma o eixo central do corpo humano e é composto por 80 ossos. Compreende o crânio (ossos cranianos e da face), a coluna vertebral, o osso hioide e a caixa torácica (costelas e esterno). Sua função principal é proteger os órgãos vitais, como o encéfalo, a medula espinal e o coração, além de sustentar a postura do corpo.",
     referencia: ""
