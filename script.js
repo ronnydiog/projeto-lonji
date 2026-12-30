@@ -91,7 +91,7 @@ function telaSistema(s) {
     </div>
     <section class="a-video">
       <h2>Apresentação em Libras</h2>
-      ${s.intro.length ? video(s.intro[0], "Apresentação: " + s.nome) + opcoes(s.intro, "Parte")
+      ${s.intro.length ? video(s.intro[0], "Apresentação: " + s.nome)
         : `<p class="sem-video">A apresentação em Libras deste sistema ainda não está disponível.</p>`}
     </section>
     <section class="a-figura">
@@ -126,7 +126,7 @@ function telaOrgao(s, i) {
     </nav>
     <section class="a-video">
       <h2>Sinal em Libras: ${o.nome}</h2>
-      ${video(o.videos[0], o.nome + ": explicação em Libras")}${opcoes(o.videos, "Versão")}
+      ${video(o.videos[0], o.nome + ": explicação em Libras")}
     </section>
     <section class="a-figura">
       <h2>Ilustração Anatômica</h2>
