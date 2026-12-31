@@ -10,10 +10,19 @@
 </head>
 <body>
   <button class="pular" id="pular">Pular para o conteúdo</button>
+  <div class="barra-ufrn"><div>
+    <span><b>UFRN</b> • Universidade Federal do Rio Grande do Norte</span>
+    <div class="acesso" role="group" aria-label="Acessibilidade">
+      <button id="abrir-vlibras" hidden>🤟 VLibras</button>
+      <button id="contraste" aria-pressed="false">◐ Contraste</button>
+      <button data-fonte="1" aria-label="Aumentar texto">A+</button>
+      <button data-fonte="-1" aria-label="Diminuir texto">A−</button>
+    </div>
+  </div></div>
   <header class="topo"><div>
-    <a href="#/" class="marca"><img src="assets/marca/logo.png" alt="Projeto Lonjí, página inicial"></a>
-    <nav class="links" aria-label="Principal"><a href="#/">Início</a><a href="#/quem-somos">Quem Somos</a><a href="#/projeto">Sobre o Projeto</a><a href="#/contato">Contato</a></nav>
-    <div class="busca"><input id="busca" type="search" placeholder="Buscar órgão ou sistema..." aria-label="Buscar órgão ou sistema" autocomplete="off"><div id="achados" aria-live="polite"></div></div>
+    <a href="#/" class="marca"><img src="assets/marca/logo.png" alt="Projeto Lonjí, página inicial"><span>Glossário em Libras</span></a>
+    <nav class="links" aria-label="Principal"><a href="#/">Início</a><a href="#/sistemas">Sistemas do Corpo</a><a href="#/quem-somos">Quem Somos</a><a href="#/projeto">Sobre o Projeto</a><a href="#/contato">Contato</a></nav>
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar órgão, sistema ou termo..." aria-label="Buscar órgão ou sistema" autocomplete="off"><div id="achados" aria-live="polite"></div></div>
     <details id="menu"><summary>Explorar Sistemas <span aria-hidden="true">▾</span></summary><nav id="menu-lista" aria-label="Sistemas"></nav></details>
   </div></header>
   <main id="app" tabindex="-1"></main>
@@ -23,6 +32,11 @@
     <small>© Projeto Lonjí — Universidade Federal do Rio Grande do Norte (UFRN) • CERES • IFPE • CNPq</small>
   </footer>
   <noscript><p>Ative o JavaScript para usar o glossário.</p></noscript>
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
   <script src="data.js"></script>
   <script src="script.js"></script>
 </body>

@@ -69,8 +69,18 @@ function telaInicial() {
 
 const trilha = itens => `<nav class="trilha" aria-label="Você está em"><a href="#/">Início</a> › <a href="#/sistemas">Sistemas</a> › ${itens}</nav>`;
 
-const cabecalho = (icone, titulo, sub) =>
-  `<div class="cab"><span aria-hidden="true">${icone}</span><div><h1>${titulo}</h1><small>${sub}</small></div></div>`;
+// Cabeçalho comum das telas de sistema e de órgão
+const cabecalho = (icone, titulo, selo, voltar, rotulo, corpo) => `
+  <header class="cab">
+    <span class="cab-icone" aria-hidden="true">${icone}</span>
+    <div class="cab-texto">
+      <div class="cab-linha"><h1>${titulo}</h1><span class="selo">${selo}</span><a class="botao" href="${voltar}">← ${rotulo}</a></div>
+      ${corpo}
+    </div>
+  </header>`;
+
+const listaOrgaos = (s, atual) => `<ol class="lista">${s.orgaos.map((o, i) =>
+  `<li><a href="#/orgao/${s.id}/${o.id}"${i === atual ? ' aria-current="page"' : ""}><b>${i + 1}</b>${o.nome}</a></li>`).join("")}</ol>`;
 
 function telaSistema(s) {
   const pontos = s.orgaos.map((o, i) => !o.hotspot ? "" :
@@ -78,30 +88,29 @@ function telaSistema(s) {
       href="#/orgao/${s.id}/${o.id}" aria-label="${o.nome}">${i + 1}<span aria-hidden="true">${o.nome}</span></a>`).join("");
   return `
   ${trilha(s.nome)}
+  ${cabecalho(s.icone, s.nome, `${s.orgaos.length} itens interativos • Apresentação em Libras`, "#/sistemas", "Voltar para Sistemas",
+    `<p>${TEXTOS[s.id]?.texto || "Assista ao vídeo em Libras e clique nos órgãos ou pontos interativos."}</p>`)}
   <div class="tres">
-    <div class="a-cab">
-      ${cabecalho(s.icone, s.nome, `${s.orgaos.length} itens interativos • Apresentação em Libras`)}
-      <a class="botao" href="#/sistemas">← Voltar para Sistemas</a>
-      <p>${TEXTOS[s.id]?.texto || "Assista ao vídeo em Libras e clique nos órgãos ou pontos interativos."}</p>
-    </div>
-    <div class="a-lista">
+    <section class="cartao a-lista">
       <h2>Órgãos do Sistema</h2>
-      <ol class="lista">${s.orgaos.map((o, i) =>
-        `<li><a href="#/orgao/${s.id}/${o.id}"><b>${i + 1}</b>${o.nome}</a></li>`).join("")}</ol>
-    </div>
-    <section class="a-video">
+      <small>${s.orgaos.length} itens em Libras</small>
+      ${listaOrgaos(s)}
+      <button class="botao discreto" id="modo-editor" aria-pressed="${editor}" title="Atalho: Shift+E">Modo Posicionar Pontos</button>
+    </section>
+    <section class="cartao a-video">
       <h2>Apresentação em Libras</h2>
       ${s.intro.length ? video(s.intro[0], "Apresentação: " + s.nome)
         : `<p class="sem-video">A apresentação em Libras deste sistema ainda não está disponível.</p>`}
     </section>
-    <section class="a-figura">
+    <section class="cartao a-figura">
       <h2>Anatomia do Sistema</h2>
-      <div class="cartao">
-        <p class="selo">📍 Pontos interativos (clique para explorar)</p>
-        ${figura(s.imagem, "Ilustração anatômica: " + s.nome, s.icone, pontos)}
+      <small>Pontos interativos (clique para explorar)</small>
+      <div class="janela">${figura(s.imagem, "Ilustração anatômica: " + s.nome, s.icone, pontos)}</div>
+      <div class="zoom" role="group" aria-label="Zoom da ilustração">
+        <button class="botao" data-zoom="-1" aria-label="Diminuir zoom">🔍 −</button>
+        <button class="botao" data-zoom="1" aria-label="Aumentar zoom">🔍 +</button>
       </div>
       <output class="saida" style="display:${editor ? "block" : "none"}" aria-live="polite">Clique na imagem para copiar as coordenadas.</output>
-      <button class="botao discreto" id="modo-editor" aria-pressed="${editor}" title="Atalho: Shift+E">Modo Posicionar Pontos</button>
     </section>
   </div>`;
 }
@@ -110,27 +119,47 @@ function telaOrgao(s, i) {
   const o = s.orgaos[i];
   const info = DESCRICOES[o.id];
   const vizinho = (item, texto) => item
-    ? `<a class="vizinho" href="#/orgao/${s.id}/${item.id}"><b>${texto}</b><small>${item.nome}</small></a>` : "";
+    ? `<a class="botao" href="#/orgao/${s.id}/${item.id}">${texto}<small>${item.nome}</small></a>` : "<span></span>";
   return `
   ${trilha(`<a href="#/sistema/${s.id}">${s.nome}</a> › ${o.nome}`)}
+  ${cabecalho(s.icone, o.nome, `${s.nome} • Vídeo em Libras`, `#/sistema/${s.id}`, "Voltar para o sistema",
+    `<p>${info?.texto || "Descrição em breve."}</p>
+     ${info?.referencia ? `<small class="referencia">Referência: ${info.referencia}</small>` : ""}`)}
   <div class="tres">
-    <div class="a-cab">
-      ${cabecalho(s.icone, o.nome, `${s.nome} • Vídeo em Libras`)}
-      <a class="botao" href="#/sistema/${s.id}">← Voltar para ${s.nome}</a>
-      <p>${info?.texto || "Espaço para o texto explicativo."}</p>
-      ${info?.referencia ? `<p><small>Referência: ${info.referencia}</small></p>` : ""}
-    </div>
-    <nav class="a-lista" aria-label="Outros órgãos do sistema">
-      ${vizinho(s.orgaos[i - 1], "← Órgão Anterior")}
-      ${vizinho(s.orgaos[i + 1], "Próximo Órgão →")}
-    </nav>
-    <section class="a-video">
+    <section class="cartao a-lista">
+      <h2>Órgãos do Sistema</h2>
+      <small>${s.orgaos.length} itens em Libras</small>
+      ${listaOrgaos(s, i)}
+    </section>
+    <section class="cartao a-video">
       <h2>Sinal em Libras: ${o.nome}</h2>
       ${video(o.videos[0], o.nome + ": explicação em Libras")}
+      <nav class="vizinhos" aria-label="Outros órgãos do sistema">
+        ${vizinho(s.orgaos[i - 1], "← Órgão Anterior")}
+        ${vizinho(s.orgaos[i + 1], "Próximo Órgão →")}
+      </nav>
     </section>
-    <section class="a-figura">
+    <section class="cartao a-figura">
       <h2>Ilustração Anatômica</h2>
-      <div class="cartao">${figura(o.imagem, "Imagem: " + o.nome, s.icone, "", "quadrada")}</div>
+      ${figura(o.imagem, "Imagem: " + o.nome, s.icone, "", "quadrada")}
+    </section>
+  </div>`;
+}
+
+// Quem Somos: vídeo com o texto abaixo; fotos da equipe à direita
+function telaEquipe() {
+  const info = TEXTOS["quem-somos"] || {};
+  return `<div class="quem">
+    <div>
+      ${video(QUEM_SOMOS, "Quem somos: apresentação em Libras")}
+      <p>${info.texto || ""}</p>
+      <p>Conheça cada um de nós pelo currículo Lattes, clicando nas fotos.</p>
+    </div>
+    <section aria-label="Equipe">
+      <h2>Nossa equipe</h2>
+      <ul class="equipe">${EQUIPE.map(([n, f, l]) =>
+        `<li><a href="${l}" target="_blank" rel="noopener" aria-label="Currículo Lattes de ${n}">
+          <img src="assets/equipe/${f}" alt="" loading="lazy"><b>${n}</b></a></li>`).join("")}</ul>
     </section>
   </div>`;
 }
@@ -147,10 +176,7 @@ const PROJETO = [
 ];
 
 const PAGINAS = {
-  "quem-somos": ["Quem Somos", () => comTexto([QUEM_SOMOS], "quem-somos", "Projeto Lonjí", "Nossa equipe", "Versão") +
-    `<p>Conheça cada um de nós pelo currículo Lattes.</p><ul class="equipe">${EQUIPE.map(([n, f, l]) =>
-      `<li><img src="assets/equipe/${f}" alt="Foto de ${n}" loading="lazy"><b>${n}</b>
-       <a href="${l}" target="_blank" rel="noopener" aria-label="Currículo Lattes de ${n}">Currículo Lattes</a></li>`).join("")}</ul>`],
+  "quem-somos": ["Quem Somos", telaEquipe],
   "projeto": ["O Projeto", () => `<div class="projeto"><img src="assets/marca/logo_vertical.png" alt="Projeto Lonjí">
     <div>${video("kYGFBJE0wbU", "O Projeto: apresentação em Libras")}${PROJETO.map(p => `<p>${p}</p>`).join("")}</div></div>`],
   "contato": ["Contato", () => `<p>O Projeto Lonjí foi desenvolvido no IFPE, Campus Pesqueira.</p>
@@ -232,6 +258,16 @@ app.addEventListener("click", e => {
     return;
   }
 
+  // Zoom da ilustração (os pontos acompanham, pois usam %)
+  if (alvo?.dataset.zoom) {
+    const fig = app.querySelector(".janela .figura");
+    const z = Math.min(2.5, Math.max(1, (+fig.dataset.z || 1) + alvo.dataset.zoom * 0.5));
+    fig.dataset.z = z;
+    fig.style.width = z * 100 + "%";
+    fig.style.maxWidth = z > 1 ? "none" : "";
+    return;
+  }
+
   // Modo Editor: calcula a posição do clique em % da imagem
   const area = editor && e.target.closest(".figura");
   if (area) {
@@ -265,3 +301,31 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
 });
+
+/* Barra de acessibilidade: tamanho do texto, alto contraste e VLibras */
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
+let fonte = +ler("fonte") || 100;
+const aplicarFonte = () => document.documentElement.style.fontSize = fonte + "%";
+const botaoContraste = document.getElementById("contraste");
+const aplicarContraste = ligado => {
+  document.documentElement.classList.toggle("contraste", ligado);
+  botaoContraste.setAttribute("aria-pressed", ligado);
+};
+aplicarFonte();
+aplicarContraste(ler("contraste") === "1");
+document.querySelectorAll("[data-fonte]").forEach(b => b.addEventListener("click", () => {
+  fonte = Math.min(140, Math.max(90, fonte + b.dataset.fonte * 10));
+  aplicarFonte(); guardar("fonte", fonte);
+}));
+botaoContraste.addEventListener("click", () => {
+  const ligado = botaoContraste.getAttribute("aria-pressed") !== "true";
+  aplicarContraste(ligado); guardar("contraste", ligado ? "1" : "0");
+});
+// VLibras (widget oficial do governo federal); sem internet o botão fica oculto
+if (window.VLibras) {
+  new window.VLibras.Widget("https://vlibras.gov.br/app");
+  const b = document.getElementById("abrir-vlibras");
+  b.hidden = false;
+  b.addEventListener("click", () => document.querySelector("[vw-access-button]").click());
+}
